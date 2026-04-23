@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sathish Kumar Ambas — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080c14;
+    --bg2: #0d1320;
+    --bg3: #111827;
+    --gold: #c9a84c;
+    --gold2: #f0c060;
+    --teal: #38bdf8;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --border: rgba(201,168,76,0.18);
+    --card: rgba(255,255,255,0.035);
+    --radius: 12px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--gold2);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold2); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 5%; padding-top: 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+  }
+  .hero-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem; color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s ease forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--text);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-name span { color: var(--gold2); }
+  .hero-title {
+    font-size: 1.1rem; color: var(--muted);
+    margin: 1.2rem 0 2rem;
+    line-height: 1.7;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: #080c14; font-weight: 600;
+    padding: 0.75rem 1.8rem; border-radius: 6px;
+    text-decoration: none; font-size: 0.9rem;
+    transition: background 0.2s, transform 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid var(--border2, var(--gold));
+    color: var(--gold); background: transparent;
+    padding: 0.75rem 1.8rem; border-radius: 6px;
+    text-decoration: none; font-size: 0.9rem;
+    transition: all 0.2s; cursor: pointer;
+  }
+  .btn-outline:hover { background: rgba(201,168,76,0.08); transform: translateY(-2px); }
+  .hero-right {
+    display: flex; flex-direction: column; gap: 1.2rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    backdrop-filter: blur(6px);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold2);
+  }
+  .stat-desc { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none; z-index: -1;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(56,189,248,0.05) 0%, transparent 60%);
+  }
+  .grid-pattern {
+    position: absolute; inset: 0; z-index: -1; opacity: 0.04;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 5%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800; margin-bottom: 3rem;
+    color: var(--text);
+  }
+  .section-title span { color: var(--gold2); }
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 3rem; border-radius: 2px;
+  }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text { font-size: 1rem; color: #b0b8cc; line-height: 1.85; }
+  .about-text p + p { margin-top: 1.2rem; }
+  .highlight { color: var(--gold2); font-weight: 600; }
+  .cert-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem;
+  }
+  .cert-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.78rem; color: var(--muted);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .cert-chip:hover { border-color: var(--gold); color: var(--gold2); }
+  .cert-year {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; color: var(--gold);
+    display: block; margin-bottom: 0.2rem;
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-group:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-3px); }
+  .skill-group-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem; color: var(--gold);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: #c8d0e0;
+    padding: 0.3rem 0.75rem; border-radius: 20px;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover { background: rgba(201,168,76,0.18); color: var(--gold2); }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { background: var(--bg2); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 3rem;
+    opacity: 0; transform: translateX(-20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot {
+    position: absolute; left: -2.45rem; top: 0.4rem;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--gold); box-shadow: 0 0 10px rgba(201,168,76,0.5);
+  }
+  .tl-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; }
+  .tl-role { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+  .tl-company { color: var(--gold2); font-weight: 500; font-size: 0.95rem; margin: 0.15rem 0; }
+  .tl-period {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem; color: var(--muted);
+    background: var(--card); border: 1px solid var(--border);
+    padding: 0.25rem 0.7rem; border-radius: 20px;
+  }
+  .tl-desc { margin-top: 0.8rem; color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    transition: border-color 0.25s, transform 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--teal));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-client {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; color: var(--teal);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .project-title { font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.8rem; }
+  .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+  .project-org {
+    margin-top: 1.2rem;
+    font-size: 0.78rem; color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--bg2); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .contact-value { font-size: 0.95rem; color: var(--text); margin-top: 0.2rem; word-break: break-all; }
+
+  /* FORM */
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--bg3);
+    border: 1.5px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--gold);
+  }
+  .form-group select option { background: var(--bg3); }
+  .form-submit {
+    background: linear-gradient(135deg, var(--gold), #e8a020);
+    color: #080c14; font-weight: 700; font-size: 1rem;
+    padding: 0.9rem 2rem; border: none; border-radius: 8px;
+    cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .form-submit:hover { opacity: 0.9; transform: translateY(-2px); }
+  .form-msg {
+    padding: 0.8rem 1rem; border-radius: 8px;
+    font-size: 0.85rem; display: none;
+  }
+  .form-msg.success { background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); color: var(--teal); display: block; }
+  .form-msg.error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #f87171; display: block; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 2.5rem 5%;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .hero-grid, .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    section { padding: 4rem 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SKA</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-pattern"></div>
+  <div class="hero-grid">
+    <div>
+      <p class="hero-label">IT Professional · Business Analytics · BFSI</p>
+      <h1 class="hero-name">Sathish<br/><span>Kumar Ambas</span></h1>
+      <p class="hero-title">6 years in the Banking, Finance & Insurance domain. Mainframe specialist turned Business Analytics student — bridging legacy systems with modern ML, AI & data engineering.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Get In Touch</a>
+        <a href="#projects" class="btn-outline">View Projects</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-card">
+        <div class="stat-num">6+</div>
+        <div class="stat-desc">Years of experience across BFSI enterprise systems</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-desc">Major enterprise projects — ABSA, Deutsche Bank, BlackRock & BNY</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15+</div>
+        <div class="stat-desc">Professional certifications including PSM I, PSPO I & Microsoft</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-tag reveal">01 — About</p>
+    <h2 class="section-title reveal">Who I <span>Am</span></h2>
+    <div class="divider reveal"></div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a <span class="highlight">IT professional with 6 years of deep experience</span> in the Banking, Financial Services & Insurance (BFSI) domain, currently pursuing an <span class="highlight">MSc in Business Analytics</span> at Dublin Business School (2025–2026).</p>
+        <p>My career spans mainframe development (COBOL, JCL, Db2), REST/SOAP web services, and enterprise-grade system design at organisations like <span class="highlight">Larsen & Toubro InfoTech, HCL Technologies, and Bank of New York</span>.</p>
+        <p>I'm now expanding into Machine Learning, Generative AI, Data Engineering, and Business Analytics — combining deep BFSI domain knowledge with modern data science capabilities.</p>
+        <p>I hold certifications including <span class="highlight">PSM I & PSPO I (Scrum)</span>, Microsoft Power BI, Project Management, and multiple LinkedIn/Coursera credentials in AI and data engineering.</p>
+        <br/>
+        <p style="color:var(--muted); font-size:0.85rem;">📍 Dublin, Ireland &nbsp;|&nbsp; ✉️ ambasm0204@gmail.com</p>
+      </div>
+      <div class="reveal">
+        <p class="section-tag" style="margin-bottom:1rem;">Certifications</p>
+        <div class="cert-grid">
+          <div class="cert-chip"><span class="cert-year">2026</span>PSM I — Scrum.org</div>
+          <div class="cert-chip"><span class="cert-year">2026</span>PSPO I — Scrum.org</div>
+          <div class="cert-chip"><span class="cert-year">2025</span>Data Engineering — dbt</div>
+          <div class="cert-chip"><span class="cert-year">2025</span>Agentic AI — LinkedIn</div>
+          <div class="cert-chip"><span class="cert-year">2025</span>Power BI — Microsoft</div>
+          <div class="cert-chip"><span class="cert-year">2025</span>Project Mgmt — Microsoft</div>
+          <div class="cert-chip"><span class="cert-year">2024</span>AI & Neural Networks</div>
+          <div class="cert-chip"><span class="cert-year">2021</span>Financial Markets — Yale</div>
+          <div class="cert-chip"><span class="cert-year">2021</span>Jira — Atlassian</div>
+          <div class="cert-chip"><span class="cert-year">2020</span>IBM z/OS Mainframe</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-tag reveal">02 — Skills</p>
+    <h2 class="section-title reveal">Technical <span>Expertise</span></h2>
+    <div class="divider reveal"></div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Mainframe</div>
+        <div class="skill-tags">
+          <span class="skill-tag">COBOL</span>
+          <span class="skill-tag">JCL</span>
+          <span class="skill-tag">Db2</span>
+          <span class="skill-tag">Natural DB2</span>
+          <span class="skill-tag">CICS</span>
+          <span class="skill-tag">VSAM</span>
+          <span class="skill-tag">IBM z/OS</span>
+          <span class="skill-tag">ABEND Analysis</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Web Services & APIs</div>
+        <div class="skill-tags">
+          <span class="skill-tag">REST</span>
+          <span class="skill-tag">SOAP</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">Swagger</span>
+          <span class="skill-tag">SoapUI</span>
+          <span class="skill-tag">IBM z/OS Connect</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">AI & Machine Learning</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">TextBlob</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">Sentiment Analysis</span>
+          <span class="skill-tag">Generative AI</span>
+          <span class="skill-tag">AI Agents</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Data & Analytics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">DBT</span>
+          <span class="skill-tag">Data Warehousing</span>
+          <span class="skill-tag">Looker</span>
+          <span class="skill-tag">Data Engineering</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Tools & DevOps</div>
+        <div class="skill-tags">
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Visual Studio</span>
+          <span class="skill-tag">Topaz</span>
+          <span class="skill-tag">ALM</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">NDM / Bizlink</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Project Management</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Scrum (PSM I)</span>
+          <span class="skill-tag">PSPO I</span>
+          <span class="skill-tag">Agile</span>
+          <span class="skill-tag">Test Planning</span>
+          <span class="skill-tag">SDLC</span>
+          <span class="skill-tag">PMBOK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-tag reveal">03 — Experience</p>
+    <h2 class="section-title reveal">Work <span>History</span></h2>
+    <div class="divider reveal"></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Associate — Senior Developer</div>
+            <div class="tl-company">Bank of New York (BNY)</div>
+          </div>
+          <span class="tl-period">Mar 2023 – Aug 2025</span>
+        </div>
+        <p class="tl-desc">Led development for the BlackRock Transfer Agency project in a cross-continental team (Chennai & US). Facilitated trade processing and maintained critical account, fund, and shareholder data in VSAM file systems. Engaged directly with US stakeholders to gather requirements, resolve operational challenges, and deliver scalable enterprise solutions.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Senior Software Engineer</div>
+            <div class="tl-company">HCL Technologies Limited</div>
+          </div>
+          <span class="tl-period">Mar 2022 – Feb 2023</span>
+        </div>
+        <p class="tl-desc">Worked on DB CESS (EE2) for Deutsche Bank AG — a back-office system providing straight-through processing and real-time securities settlement across 5 European entities (Germany, Italy, Russia, Poland, France). Responsible for requirements analysis, development to coding standards, unit testing, and client communication.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-role">Software Engineer</div>
+            <div class="tl-company">Larsen & Toubro InfoTech (LTI)</div>
+          </div>
+          <span class="tl-period">Aug 2019 – Mar 2022</span>
+        </div>
+        <p class="tl-desc">Delivered onsite-offshore projects for ABSA (Amalgamated Bank of South Africa) — one of SA's largest banking & insurance groups. Key contributor across Analysis, Design, Development, Testing, and Production Support. Recognised as an "Ultimate Team Player" and "Lead Helping Hand" by client teams.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-tag reveal">04 — Projects</p>
+    <h2 class="section-title reveal">Enterprise <span>Projects</span></h2>
+    <div class="divider reveal"></div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-client">Client: ABSA, South Africa</div>
+        <div class="project-title">Short-Term Insurance (ASTI)</div>
+        <p class="project-desc">Enhancement and maintenance for one of South Africa's largest banking and insurance groups. Handled production support, ABEND analysis, and coordinated with onsite teams to resolve critical issues within SLA commitments.</p>
+        <div class="project-org">LTI — Team of 8</div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-client">Client: ABSA, South Africa</div>
+        <div class="project-title">Insurance of the Future (IOTF)</div>
+        <p class="project-desc">Developed REST web services for a mobile & web insurance platform enabling policy registration, claim logging, rewards calculation, cashout, and emergency assistance services.</p>
+        <div class="project-org">LTI — Team of 10</div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-client">Client: Deutsche Bank AG</div>
+        <div class="project-title">DB CESS — Securities Settlement</div>
+        <p class="project-desc">Back-office system for straight-through processing and real-time securities settlement across 5 European entities. Daily processing volume of ~110,000 transactions with clearing volume of 110 billion DM.</p>
+        <div class="project-org">HCL Technologies — Team of 6</div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-client">Client: BlackRock Investments</div>
+        <div class="project-title">Transfer Agency — Full Service Retail</div>
+        <p class="project-desc">Cross-continental collaboration to process trades and maintain account, fund, and shareholder data in VSAM file systems. Engaged with US & Chennai stakeholders to align with BlackRock's strategic goals.</p>
+        <div class="project-org">BNY — Team of 6</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-tag reveal">05 — Contact</p>
+    <h2 class="section-title reveal">Let's <span>Connect</span></h2>
+    <div class="divider reveal"></div>
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <p style="color:var(--muted); font-size:0.95rem; line-height:1.8; margin-bottom:1.5rem;">
+          Looking to collaborate, need help with Mainframe systems, Business Analytics, AI/ML solutions, or just want to connect?<br/><br/>
+          <strong style="color:var(--text);">Reach out via email or fill in the form</strong> — I'll get back to you as soon as possible.
+        </p>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">ambasm0204@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Dublin, Ireland</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🎓</div>
+          <div>
+            <div class="contact-label">Currently</div>
+            <div class="contact-value">MSc Business Analytics — Dublin Business School</div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem; padding:1rem 1.2rem; background:rgba(201,168,76,0.07); border:1px solid var(--border); border-radius:10px;">
+          <p style="font-size:0.85rem; color:var(--gold2); font-weight:600; margin-bottom:0.3rem;">📬 Prefer email?</p>
+          <p style="font-size:0.82rem; color:var(--muted);">Drop a message directly to <span style="color:var(--text);">ambasm0204@gmail.com</span> or use the contact form →</p>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name *</label>
+            <input type="text" id="fname" placeholder="John" required/>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Doe"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" placeholder="john@example.com" required/>
+        </div>
+        <div class="form-group">
+          <label for="topic">How can I help? *</label>
+          <select id="topic" required>
+            <option value="" disabled selected>Select a topic</option>
+            <option>Mainframe Development</option>
+            <option>Business Analytics</option>
+            <option>Machine Learning / AI</option>
+            <option>Data Engineering</option>
+            <option>Project Management</option>
+            <option>Job / Collaboration Opportunity</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" rows="5" placeholder="Tell me about your project or query..." required></textarea>
+        </div>
+        <div class="form-msg" id="formMsg"></div>
+        <button type="submit" class="form-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Sathish Kumar Ambas &nbsp;·&nbsp; Dublin, Ireland &nbsp;·&nbsp; Built with purpose.</p>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+  // Contact form — sends directly to ambasm0204@gmail.com via Formspree
+  // SETUP: Go to https://formspree.io, sign up free, create a form, and replace YOUR_FORM_ID below
+  const FORMSPREE_ID = 'mbdqperp';
+
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const topic = document.getElementById('topic').value;
+    const message = document.getElementById('message').value.trim();
+    const msgEl = document.getElementById('formMsg');
+    const btn = this.querySelector('.form-submit');
+
+    if (!fname || !email || !topic || !message) {
+      msgEl.textContent = 'Please fill in all required fields.';
+      msgEl.className = 'form-msg error';
+      return;
+    }
+
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: `${fname} ${lname}`,
+          email: email,
+          topic: topic,
+          message: message,
+          _subject: `Portfolio Contact: ${topic} — from ${fname}`
+        })
+      });
+
+      if (res.ok) {
+        msgEl.textContent = '✓ Message sent! Sathish will get back to you shortly.';
+        msgEl.className = 'form-msg success';
+        this.reset();
+      } else {
+        throw new Error('Failed');
+      }
+    } catch {
+      msgEl.textContent = '✗ Something went wrong. Please email directly: ambasm0204@gmail.com';
+      msgEl.className = 'form-msg error';
+    }
+
+    btn.textContent = 'Send Message →';
+    btn.disabled = false;
+  });
+
+  // Staggered timeline animation
+  document.querySelectorAll('.timeline-item').forEach((item, i) => {
+    item.style.transitionDelay = `${i * 0.15}s`;
+  });
+</script>
+</body>
+</html>
